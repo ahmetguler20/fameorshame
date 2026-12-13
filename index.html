@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FameOrShame</title>
+<meta name="claude:search" content="FameOrShame is a Reigns-style swipe card game set inside a fake live stream. Choose left or right on absurd creator dilemmas, watch live chat react, climb creator tiers, and survive by balancing Fame, Cash, Sanity and Trust. Illustrated SVG characters, multi-step story chains with delayed consequences, eight dramatic endings.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#0F1115;--pnl:#1A1D24;--tx:#F2F4F8;--mut:#8A91A0;--mag:#FF2A5F;--cy:#00F0FF;--gd:#FFD700;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#07080b;color:var(--tx);font-family:'Space Grotesk',system-ui,sans-serif;overflow:hidden;user-select:none}
+@supports(height:100dvh){html{height:100dvh}}
+#app{position:relative;width:100%;max-width:420px;height:100%;margin:0 auto;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+@media(min-width:520px){body{display:flex;align-items:center}#app{height:min(100%,860px);border:1px solid #2a2e38;border-radius:34px;box-shadow:0 0 90px #ff2a5f25}}
+#app.sk{animation:sh .45s}
+@keyframes sh{20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,3px)}}
+#vg{position:absolute;inset:0;z-index:15;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 45%,#ff0033cc 100%)}
+#vg.on{animation:vg .7s}
+@keyframes vg{30%{opacity:1}}
+#top{display:flex;align-items:center;gap:8px;padding:10px 14px 0;position:relative;z-index:6}
+.live{background:#ff1f3d;border-radius:6px;padding:3px 9px;font-weight:700;font-size:12px;display:flex;gap:6px;align-items:center}
+.live:before{content:'';width:8px;height:8px;border-radius:50%;background:#fff;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.vw{background:#000a;border-radius:20px;padding:3px 10px;font-weight:700;font-size:13px;margin-right:auto}
+#mute{background:none;border:0;font-size:18px;color:var(--tx);cursor:pointer}
+#tier{align-self:center;margin-top:6px;padding:3px 14px;border-radius:20px;border:1px solid #343947;font-size:12px;font-weight:600;color:var(--gd);background:linear-gradient(90deg,#ff2a5f66 var(--p,0%),#000a var(--p,0%));transition:background .4s;position:relative;z-index:6;white-space:nowrap}
+#toast{position:absolute;top:84px;left:50%;transform:translate(-50%,-30px);z-index:18;background:linear-gradient(90deg,var(--mag),#a855f7);color:#fff;font-weight:700;font-size:14px;padding:9px 18px;border-radius:30px;opacity:0;pointer-events:none;white-space:nowrap;box-shadow:0 0 24px #ff2a5f99}
+#toast.on{animation:ts 2.8s}
+@keyframes ts{10%,80%{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-10px)}}
+#hud{display:flex;justify-content:space-between;padding:17px 14px 0;position:relative;z-index:6}
+.st{position:relative;width:22%;text-align:center}
+.st em{display:block;font-style:normal;font-size:11px;color:var(--mut);margin-top:3px}
+.ic{position:relative;height:44px;border-radius:14px;background:#14171d;border:2px solid #2a2e38;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ic b{position:absolute;left:0;right:0;bottom:0;height:50%;opacity:.4;transition:height .45s}
+.ic svg{position:relative}
+.ic.dg{border-color:var(--mag);animation:pl 1s infinite}
+@keyframes pl{50%{box-shadow:0 0 14px var(--mag)}}
+.d{position:absolute;top:-13px;left:50%;transform:translateX(-50%);border-radius:50%;background:var(--tx);width:0;height:0;transition:.15s}
+.d.sm{width:7px;height:7px}.d.big{width:12px;height:12px;top:-15px}
+#stage{flex:1;min-height:0;padding:8px 14px 62px;display:flex;align-items:center;perspective:900px;position:relative;z-index:2}
+#card{position:relative;z-index:2;width:100%;height:100%;max-height:520px;background:var(--pnl);border-radius:24px;border:1px solid #343947;box-shadow:0 20px 50px #000a;display:flex;flex-direction:column;overflow:hidden;touch-action:none;cursor:grab;will-change:transform}
+#card.snap{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#card.fly{transition:transform .34s ease-in,opacity .34s}
+#card.deal{animation:dl .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes dl{from{transform:translateY(60px) scale(.9) rotate(4deg);opacity:0}}
+.art{position:relative;flex:1 1 50%;min-height:0;overflow:hidden}
+.bg{position:absolute;inset:0;width:100%;height:100%}
+.art .av{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
+.av svg{height:96%;width:auto;animation:fl 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes fl{50%{transform:translateY(-6px) scale(1.03)}}
+.bm polygon{transform-origin:50% 0;animation:sw 4s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.rn{animation:fall 3s linear infinite}
+@keyframes fall{to{transform:translateY(230px)}}
+.cw{animation:bob 3s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(10px)}}
+.pu{animation:pl2 1.6s infinite}
+@keyframes pl2{50%{opacity:.4}}
+.nm{padding:9px 16px 0;font-size:17px;color:var(--cy)}
+.nm small{display:block;font-size:12px;color:var(--mut);font-weight:400;margin-top:1px}
+.fo{float:right;font-size:10px;font-weight:700;background:var(--mag);color:#fff;border-radius:6px;padding:3px 7px;margin-top:2px}
+#card p{padding:5px 16px 14px;font-size:14.5px;line-height:1.36}
+.stp{position:absolute;top:16px;max-width:60%;padding:6px 12px;border:3px solid;border-radius:10px;font-weight:700;font-size:15px;opacity:0;background:#0F1115dd;pointer-events:none;z-index:3}
+.stp.r{right:14px;color:var(--gd);transform:rotate(8deg)}
+.stp.l{left:14px;color:var(--cy);transform:rotate(-8deg)}
+#chat{position:absolute;left:14px;right:14px;bottom:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding-bottom:4px;overflow:hidden;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%)}
+.msg{align-self:flex-start;background:#000a;border-radius:12px;padding:3px 10px;font-size:13px;animation:mi .25s}
+.msg b{margin-right:6px;font-size:12px}
+@keyframes mi{from{transform:translateY(12px);opacity:0}}
+#pills{display:flex;gap:10px;padding:0 14px;position:relative;z-index:6}
+.pill{flex:1;min-width:0;height:46px;border-radius:26px;border:2px solid;background:#14171dee;color:var(--tx);font:600 14px 'Space Grotesk',system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;transition:transform .15s,box-shadow .15s,background .15s}
+.pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pl{border-color:var(--gd)}#pr{border-color:var(--cy)}
+#pl i,#pr i{font-style:normal;font-weight:700}
+#pl i{color:var(--gd)}#pr i{color:var(--cy)}
+#pl.hl{background:#FFD70033;box-shadow:0 0 20px #FFD700aa;transform:scale(1.05)}
+#pr.hl{background:#00F0FF33;box-shadow:0 0 20px #00F0FFaa;transform:scale(1.05)}
+.pill:disabled{cursor:default}
+#foot{display:flex;justify-content:space-between;align-items:center;padding:7px 18px 10px;font-size:12px;color:var(--mut);position:relative;z-index:6}
+#best{color:var(--gd);border:1px solid var(--gd);border-radius:20px;padding:2px 10px}
+.pop{position:absolute;z-index:14;transform:translate(-50%,-50%);font-weight:700;font-size:14px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 6px #000,0 0 3px #000;animation:pp 1.15s ease-out forwards}
+.pop.up{color:#5dffb0}.pop.dn{color:#ff5c85}
+@keyframes pp{0%{opacity:0;margin-top:8px}15%{opacity:1}100%{opacity:0;margin-top:-50px}}
+.pt{position:absolute;bottom:90px;z-index:13;font-size:22px;font-style:normal;pointer-events:none;animation:rs 1.8s ease-out forwards}
+@keyframes rs{to{transform:translate(var(--dx),-260px) scale(1.4);opacity:0}}
+.scr{position:absolute;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px;text-align:center;overflow-y:auto}
+.scr[hidden]{display:none}
+#fcs{position:absolute;inset:0;overflow:hidden;filter:blur(2.5px);opacity:.5}
+.fc{position:absolute;width:130px;height:170px;border-radius:18px;overflow:hidden;animation:dr 14s linear infinite}
+@keyframes dr{from{transform:translateY(110vh) rotate(var(--r))}to{transform:translateY(-260px) rotate(calc(var(--r)*-1))}}
+.scr>*:not(#fcs){position:relative;z-index:2}
+h1{font-size:50px;font-weight:700;letter-spacing:-2px;position:relative;line-height:1}
+h1:before,h1:after{content:attr(data-t);position:absolute;left:0;right:0;top:0;overflow:hidden}
+h1:before{color:var(--mag);transform:translate(-3px,0);animation:gl 2.4s infinite steps(1)}
+h1:after{color:var(--cy);transform:translate(3px,0);animation:gl 2.4s infinite steps(1) reverse}
+h1 i{position:relative;font-style:normal;text-shadow:0 0 30px #ff2a5f88}
+@keyframes gl{0%,90%{clip-path:inset(0 0 100% 0)}92%{clip-path:inset(20% 0 50% 0)}95%{clip-path:inset(60% 0 10% 0)}98%{clip-path:inset(0 0 100% 0)}}
+.tag{color:#c8cdd8;font-size:15px;max-width:290px;line-height:1.4}
+.tkr{background:#000b;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:700}
+.rules{display:flex;gap:10px;width:100%}
+.rl{flex:1;background:#0f1115cc;border:1px solid #343947;border-radius:16px;padding:12px 6px;font-size:11.5px;line-height:1.3;color:#c8cdd8}
+.rl svg{display:block;margin:0 auto 6px;color:var(--cy)}
+.btn{background:var(--mag);color:#fff;border:0;border-radius:40px;padding:16px 40px;font:700 18px 'Space Grotesk',system-ui,sans-serif;cursor:pointer;animation:bp 1.4s infinite;box-shadow:0 0 24px #ff2a5f88}
+@keyframes bp{50%{transform:scale(1.07);box-shadow:0 0 42px #ff2a5fcc}}
+.btn.alt{background:none;border:2px solid var(--cy);color:var(--cy);animation:none;box-shadow:none;padding:11px 26px;font-size:15px}
+.news{width:100%;background:#16181f;border:2px solid #fff;border-radius:16px;overflow:hidden;text-align:left}
+.nb{display:flex;background:#e11d2e;font-weight:700;font-size:12px}
+.nb span{background:#fff;color:#e11d2e;padding:5px 10px}
+.tk{flex:1;overflow:hidden;white-space:nowrap;padding:5px 0}
+.tk i{display:inline-block;font-style:normal;animation:mq 9s linear infinite}
+@keyframes mq{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.th{position:relative;height:200px;overflow:hidden}
+.th .av{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding-left:6px}
+.hl2{position:absolute;right:10px;bottom:10px;left:42%;text-align:right}
+.hl2 small{display:inline-flex;gap:5px;align-items:center;background:#000c;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700}
+.hl2 h2{font-size:30px;line-height:1;margin-top:6px;color:var(--gd);text-shadow:3px 3px 0 #000,0 0 14px #000;text-transform:uppercase}
+.news p{padding:10px 14px 4px;font-size:14px;color:#c8cdd8;line-height:1.35}
+.sts{display:flex;padding:8px 8px 6px}
+.sts div{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.sts b{display:block;font-size:22px;color:var(--tx)}
+.tt{text-align:center;color:var(--gd);font-size:12px;font-weight:600;padding-bottom:10px}
+.nbp{background:var(--gd);color:#000;font-weight:700;font-size:12px;padding:4px;text-align:center}
+@media(max-height:700px){.ic{height:40px}#hud{padding-top:15px}#card p{font-size:13.5px;line-height:1.32;padding-bottom:10px}.nm{font-size:16px;padding-top:7px}.pill{height:42px;font-size:13px}#stage{padding-bottom:56px}#foot{padding:5px 18px 7px}h1{font-size:44px}.scr{gap:12px}.th{height:160px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="top"><span class="live">LIVE</span><span class="vw" id="vw">👁️ 0</span><button id="mute" aria-label="Toggle sound">🔊</button></div>
+ <div id="tier"></div>
+ <div id="hud"></div>
+ <div id="stage"><div id="chat"></div><div id="card"></div></div>
+ <div id="pills"><button class="pill" id="pl"></button><button class="pill" id="pr"></button></div>
+ <div id="foot"><span>← Swipe, tap or Arrow Keys →</span><span id="best"></span></div>
+ <div id="toast"></div>
+ <div id="vg"></div>
+ <div id="title" class="scr">
+  <div id="fcs"></div>
+  <h1 data-t="FameOrShame"><i>FameOrShame</i></h1>
+  <p class="tag">Swipe your way to viral glory—or get canceled trying.</p>
+  <div class="tkr" id="tk"></div>
+  <div class="rules" id="rules"></div>
+  <div class="tag" id="ti"></div>
+  <button class="btn" id="go">GO LIVE</button>
+ </div>
+ <div id="over" class="scr" hidden>
+  <div class="news" id="news"></div>
+  <button class="btn alt" id="cp">Copy Challenge</button>
+  <button class="btn" id="again">STREAM AGAIN</button>
+ </div>
+</div>
+<script>
+const $=s=>document.querySelector(s),rd=Math.random,rn=a=>a[rd()*a.length|0];
+const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const S=[{k:'Fame',c:'#FF2A5F'},{k:'Cash',c:'#FFD700'},{k:'Sanity',c:'#00F0FF'},{k:'Trust',c:'#A78BFA'}];
+const IC=['<path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/>','<path d="M12 3v18M16 7.500c-1-2-8-2-8 1.500 0 4 8 2 8 6 0 3.500-7 3.500-8 1"/>','<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 3 4 3 3 0 0 0 5 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-3 4 3 3 0 0 1-5 1V5a2 2 0 0 1 3-1z"/>','<path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z"/>','<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>','<path d="M12 3v17M6 21h12M4 7h16M4 7l-2.500 6a3 3 0 0 0 5 0zM20 7l-2.500 6a3 3 0 0 0 5 0z"/>','<path d="M12 3a8 8 0 0 0-5 14v3h10v-3a8 8 0 0 0-5-14zM9 12h.01M15 12h.01"/>'];
+const ic=(i,z=26)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[i]}</svg>`;
+// ---------- SVG AVATAR GENERATOR ----------
+// shirt|skin|hair|hairColor|eyes|brows|mouth|extras
+const CH={chad:'7c3aed|e0ac69|short|2b1a0e|shades|flat|smirk|chain',brand:'334155|f1c27d|long|7a3b1e|wide|worry|frown|headset,sweat',mod:'16a34a|c68642|short|111|dot|angry|open|headset',mom:'be185d|f1c27d|bun|6b7280|half|flat|flat|glasses',intern:'0ea5e9|ffdbac|spiky|eab308|cry|worry|wail|tie',hacker:'111827|b08968|hood|111827|glow|angry|smirk|',irs:'1e3a8a|f1c27d|cap|1e3a8a|dot|flat|flat|tie,badge,stache',rival:'be123c|e0ac69|spiky|ff2a5f|wide|angry|grin|',toxic:'0f172a|c68642|spiky|f97316|dot|angry|open|chain',robot:'475569|-|-|22d3ee|-|-|grin|robot',robotR:'475569|-|-|ef4444|-|-|flat|robot',gran:'a78bfa|f1c27d|bun|d1d5db|half|flat|grin|glasses',host:'27272a|f1c27d|short|451a03|shades|flat|flat|mic',doc:'e2e8f0|e0ac69|short|111|dot|worry|flat|mask,glasses',dad:'0f766e|e0ac69|short|6b7280|dot|flat|smirk|glasses,stache',landlord:'a16207|c68642|bald|111|dot|angry|frown|stache',acct:'0f766e|ffdbac|bald|111|wide|worry|flat|glasses,tie',thera:'8b5cf6|f1c27d|long|374151|half|flat|smirk|glasses',fan:'e11d48|ffdbac|spiky|ca8a04|wide|worry|grin|',hater:'1f2937|d1a37a|hood|1f2937|dot|angry|open|',lance:'171717|f1c27d|long|a16207|half|flat|smirk|mic,stache',dave:'f59e0b|e0ac69|bald|1f2937|cry|worry|wail|glasses',kim:'a3e635|c68642|spiky|3b0764|wide|flat|grin|glasses',agent:'facc15|d1a37a|short|111|shades|flat|grin|tie',body:'ec4899|e0ac69|short|1f2937|half|worry|frown|sweat',you:'ec4899|e0ac69|short|1f2937|wide|worry|open|sweat',youc:'ec4899|e0ac69|short|1f2937|cry|worry|wail|',celeb:'f43f5e|e0ac69|big|facc15|shades|flat|grin|chain',lawyer:'111827|f1c27d|short|111|dot|flat|smirk|tie',superfan:'ec4899|ffdbac|spiky|7c3aed|wide|worry|grin|heart',tech:'374151|f1c27d|bald|111|dot|flat|smirk|glasses',anchor:'1d4ed8|f1c27d|short|92400e|dot|flat|grin|tie,mic',drdoc:'e2e8f0|c68642|short|111|half|worry|frown|stetho,bags,sweat',boxer:'b91c1c|d1a37a|bald|111|dot|angry|grin|glove',chef:'f8fafc|e0ac69|short|111|wide|flat|grin|toque'};
+function AV(k){const[sh,sk,hr,hc,ey,br,mo,x]=CH[k].split('|'),X=x.split(',');let g='<svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">';
+ g+=`<path d="M18 220Q24 150 100 146Q176 150 182 220Z" fill="#${sh}"/>`;
+ if(X[0]==='robot'){return g+`<path d="M100 40V18" stroke="#94a3b8" stroke-width="5"/><circle cx="100" cy="16" r="7" fill="#${hc}"/><rect x="58" y="40" width="84" height="94" rx="20" fill="#94a3b8"/><rect x="68" y="62" width="64" height="36" rx="9" fill="#0f172a"/><circle cx="86" cy="80" r="8" fill="#${hc}"/><circle cx="114" cy="80" r="8" fill="#${hc}"/><path d="${mo==='grin'?'M80 116Q100 130 120 116':'M82 118H118'}" stroke="#${hc}" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="86" y="132" width="28" height="18" fill="#64748b"/></svg>`}
+ if(hr==='hood')g+=`<path d="M42 92Q40 18 100 16Q160 18 158 92L178 172Q100 192 22 172Z" fill="#${sh}"/>`;
+ g+=`<rect x="86" y="116" width="28" height="34" fill="#${sk}"/><circle cx="58" cy="88" r="8" fill="#${sk}"/><circle cx="142" cy="88" r="8" fill="#${sk}"/><ellipse cx="100" cy="82" rx="42" ry="48" fill="#${sk}"/>`;
+ if(hr==='hood')g+=`<ellipse cx="100" cy="82" rx="42" ry="48" fill="#000" opacity=".4"/><path d="M52 92Q48 28 100 24Q152 28 148 92Q146 52 100 50Q54 52 52 92Z" fill="#${sh}"/>`;
+ const H=`<path d="M56 78Q50 30 100 30Q150 30 144 78Q128 52 100 54Q72 52 56 78Z" fill="#${hc}"/>`;
+ if(hr==='short')g+=H;else if(hr==='long')g+=H+`<path d="M54 70L48 150H72L70 80ZM146 70L152 150H128L130 80Z" fill="#${hc}"/>`;
+ else if(hr==='spiky')g+=`<path d="M56 78L50 36L72 52L82 22L100 48L120 20L128 50L152 34L144 78Q124 54 100 56Q76 54 56 78Z" fill="#${hc}"/>`;
+ else if(hr==='bun')g+=H+`<circle cx="100" cy="24" r="16" fill="#${hc}"/>`;
+ else if(hr==='big')g+=`<path d="M40 100Q22 18 100 14Q178 18 160 100Q150 54 100 54Q50 54 40 100Z" fill="#${hc}"/>`;
+ else if(hr==='cap')g+=`<path d="M54 70Q56 26 100 26Q144 26 146 70Z" fill="#${hc}"/><rect x="46" y="64" width="108" height="10" rx="5" fill="#${hc}"/><circle cx="100" cy="48" r="7" fill="#FFD700"/>`;
+ const bc=hr==='hood'?'#ddd':'#1f1f1f';
+ if(br==='flat')g+=`<path d="M68 70h26M106 70h26" stroke="${bc}" stroke-width="4" stroke-linecap="round"/>`;
+ else if(br==='angry')g+=`<path d="M66 64L94 76M134 64L106 76" stroke="${bc}" stroke-width="5" stroke-linecap="round"/>`;
+ else if(br==='worry')g+=`<path d="M66 76L94 66M134 76L106 66" stroke="${bc}" stroke-width="4" stroke-linecap="round"/>`;
+ const E1=(f)=>`<circle cx="82" cy="88" r="${f}" fill="#111"/><circle cx="118" cy="88" r="${f}" fill="#111"/>`;
+ if(ey==='dot')g+=E1(5);
+ else if(ey==='wide')g+=`<circle cx="82" cy="88" r="11" fill="#fff"/><circle cx="118" cy="88" r="11" fill="#fff"/><circle cx="82" cy="89" r="4.500" fill="#111"/><circle cx="118" cy="89" r="4.500" fill="#111"/>`;
+ else if(ey==='shades')g+=`<path d="M58 78h40v20q0 10-10 10H68q-10 0-10-10zM102 78h40v20q0 10-10 10h-20q-10 0-10-10z" fill="#0a0a0a"/><path d="M64 84h14M108 84h14" stroke="#00F0FF" stroke-width="3" stroke-linecap="round"/>`;
+ else if(ey==='cry')g+=`<path d="M72 90q10-9 20 0M108 90q10-9 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M80 94q-6 14 0 22q6-8 0-22M120 94q-6 14 0 22q6-8 0-22" fill="#38bdf8"/>`;
+ else if(ey==='half')g+=E1(5)+`<rect x="70" y="80" width="24" height="8" fill="#${sk}"/><rect x="106" y="80" width="24" height="8" fill="#${sk}"/>`;
+ else if(ey==='glow')g+=`<circle cx="82" cy="88" r="7" fill="#39ff14" opacity=".5"/><circle cx="118" cy="88" r="7" fill="#39ff14" opacity=".5"/><circle cx="82" cy="88" r="4" fill="#39ff14"/><circle cx="118" cy="88" r="4" fill="#39ff14"/>`;
+ const M={smirk:'<path d="M84 114Q100 124 120 108" stroke="#7a2e2e" stroke-width="4" fill="none" stroke-linecap="round"/>',frown:'<path d="M84 124Q100 110 116 124" stroke="#7a2e2e" stroke-width="4" fill="none" stroke-linecap="round"/>',flat:'<path d="M86 118H114" stroke="#7a2e2e" stroke-width="4" stroke-linecap="round"/>',open:'<ellipse cx="100" cy="119" rx="13" ry="10" fill="#4a0f1a"/><rect x="92" y="109" width="16" height="4" fill="#fff"/>',wail:'<path d="M82 126Q100 104 118 126Q100 120 82 126Z" fill="#4a0f1a"/>',grin:'<path d="M80 110Q100 138 120 110Z" fill="#fff" stroke="#7a2e2e" stroke-width="3"/>'};
+ g+=M[mo]||'';
+ const XT={chain:'<path d="M70 150Q100 178 130 150" stroke="#FFD700" stroke-width="6" fill="none"/><circle cx="100" cy="171" r="8" fill="#FFD700"/>',headset:'<path d="M56 86Q52 22 100 22Q148 22 144 86" stroke="#1f2937" stroke-width="7" fill="none"/><rect x="47" y="80" width="14" height="28" rx="6" fill="#1f2937"/><path d="M54 108Q60 136 88 130" stroke="#1f2937" stroke-width="4" fill="none"/><circle cx="90" cy="130" r="6" fill="#FF2A5F"/>',glasses:'<g fill="none" stroke="#222" stroke-width="3"><circle cx="82" cy="88" r="14"/><circle cx="118" cy="88" r="14"/><path d="M96 88h8"/></g>',tie:'<path d="M92 150H108L112 188L100 202L88 188Z" fill="#ef4444"/>',stache:`<path d="M80 108Q100 98 120 108Q110 117 100 110Q90 117 80 108Z" fill="#${hc==='1e3a8a'?'111':hc}"/>`,mask:'<path d="M62 98H138V126Q100 142 62 126Z" fill="#a5f3fc"/>',mic:'<rect x="148" y="126" width="16" height="36" rx="8" fill="#111"/><rect x="154" y="160" width="4" height="40" fill="#111"/>',badge:'<circle cx="144" cy="182" r="9" fill="#FFD700"/>',sweat:'<path d="M144 58q7 11 0 16q-7-5 0-16" fill="#7dd3fc"/>',heart:'<path d="M126 98q-5-8-10 0q-4 8 10 18q14-10 10-18q-5-8-10 0z" fill="#FF2A5F"/>',stetho:'<path d="M74 150Q74 188 100 188Q126 188 126 150" stroke="#333" stroke-width="4" fill="none"/><circle cx="100" cy="192" r="6" fill="#94a3b8"/>',bags:'<path d="M72 100q10 6 20 0M108 100q10 6 20 0" stroke="#7c3aed" stroke-width="3" fill="none" opacity=".6"/>',glove:'<circle cx="34" cy="172" r="22" fill="#ef4444"/><circle cx="166" cy="172" r="22" fill="#ef4444"/>',toque:'<path d="M64 48Q58 2 100 6Q142 2 136 48Z" fill="#fff"/><rect x="62" y="44" width="76" height="12" fill="#e5e7eb"/>'};
+ X.forEach(k=>{g+=XT[k]||''});return g+'</svg>'}
+let U=0;
+function BG(s,h){const u='g'+U++;let g=`<svg class="bg" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h},75%,34%)"/><stop offset="1" stop-color="hsl(${(h+70)%360},80%,10%)"/></linearGradient><pattern id="${u}p" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="24" fill="#FFD700"/></pattern></defs><rect width="300" height="200" fill="url(#${u})"/>`;
+ if(s==='neon')g+=`<g class="bm"><polygon points="30,0 70,0 150,200 -30,200" fill="hsl(${(h+40)%360},100%,65%)" opacity=".2"/><polygon points="130,0 170,0 260,200 90,200" fill="#00F0FF" opacity=".15" style="animation-delay:-2s"/><polygon points="230,0 270,0 330,200 170,200" fill="#FF2A5F" opacity=".18" style="animation-delay:-1s"/></g><path d="M0 172H300M0 186H300" stroke="#fff" opacity=".12"/>`;
+ else if(s==='chat'){for(let i=0;i<3;i++){const x=10+i*95,y=20+i%2*55;g+=`<g class="cw" style="animation-delay:-${i}s" opacity=".4"><rect x="${x}" y="${y}" width="85" height="60" rx="6" fill="#000"/><path d="M${x+8} ${y+14}h40M${x+8} ${y+26}h60M${x+8} ${y+38}h30" stroke="#00F0FF" stroke-width="3" stroke-linecap="round"/></g>`}}
+ else if(s==='money'){for(let i=0;i<14;i++)g+=`<text class="rn" x="${i*22+rd()*10}" y="-10" fill="#FFD700" font-size="${14+rd()*10|0}" font-weight="700" style="animation-duration:${2+rd()*2}s;animation-delay:-${rd()*4}s">$</text>`}
+ else g+=`<circle cx="150" cy="100" r="90" fill="#FF2A5F" opacity=".2" class="pu"/><rect width="300" height="16" fill="url(#${u}p)" opacity=".7"/><rect y="184" width="300" height="16" fill="url(#${u}p)" opacity=".7"/>`;
+ return g+'</svg>'}
+// ---------- CARD DATA ----------
+// [id, char, name, role, scene, text, leftLabel, leftFx[fame,cash,sanity,trust], rightLabel, rightFx, leftChain, rightChain] chain="id:turnsLater"
+const C=[
+['chad','chad','Chad','Sketchy Crypto Bro','money','Bro, my meme coin $DOGWIFHAT is gonna 100x. Shill it to your chat and I’ll cut you in. Trust me, I wrote “trust me” on a napkin.','Hard pass',[0,0,0,10],'Shill it',[15,20,0,-25],0,'sec:4'],
+['zap','brand','Brenda','Brand Manager','neon','ZAPJUICE pays $40K if you say it “cures Mondays.” The can’s ingredient list is just a legal waiver.','Decline',[0,-5,0,10],'Sign it',[0,22,-8,-15],0,'hosp:4'],
+['mom','mom','Mom','Your Mom','chat','Sweetie, I commented on all your TokToks. In all caps. From your account. Did I do good?','Mute Mom',[0,0,10,-8],'Pin her',[12,0,5,0]],
+['uk','intern','Tyler','PR Intern','neon','Your apology video needs a ukulele and one single tear. I’ve already booked the tear.','Post text',[-8,0,0,-10],'Strum',[10,0,-8,12],0,'uke:3'],
+['leak','mod','Marcus','Furious Chat Moderator','chat','You left your mic on. Chat heard what you said about your sponsor. All of it. Including the impression.','Blame AI',[5,0,-5,-20],'Own it',[10,0,5,-8]],
+['deep','robot','Unknown','AI Deepfake','warn','An AI version of you is promoting a toaster cult. It has more followers than you. It also has better skin.','Sue it',[0,-20,-5,10],'Collab',[20,5,-15,0],0,'roy:4'],
+['kyle','toxic','Kyle Rage','Toxic Creator','warn','Collab? I’ve been banned from three platforms and one Applebee’s. It’ll be HUGE.','No thanks',[-10,0,5,0],'Collab',[22,0,-12,-15],0,'sue:4'],
+['burn','body','Your Body','Burnout','warn','You haven’t slept since Thursday. Your left eye now has its own heartbeat and a podcast.','Rest a day',[-12,0,20,0],'24h stream',[15,0,-20,0]],
+['fan','fan','Fan #4021','Weird Fan Mail','chat','A fan mailed you a jar labeled “Sourdough starter, named after you.” It’s moving.','Bin it',[0,0,5,-5],'Feed it',[8,0,-12,0]],
+['algo','robot','Algorithm','Algorithm Update','neon','TokToks now only boosts videos of people holding spoons. Adapt or evaporate.','Stay real',[-15,0,10,0],'Spoon up',[20,0,-10,-5]],
+['rent','landlord','Gary','Landlord','warn','Rent’s due. Also your ring light is technically a fire hazard and spiritually a cult symbol.','Pay up',[0,-20,5,0],'Beg live',[8,15,0,-15]],
+['serum','brand','Brenda','Brand Manager','neon','Say this serum made you look 20 years younger. Don’t specify which 20 years.','Refuse',[0,-5,0,12],'Glow up',[5,18,0,-18]],
+['pine','mod','Admin Dave','ChatCord Admin','chat','Your server is at war over pineapple on pizza. Ban the topic or pick a side?','Ban topic',[-8,0,5,5],'Pick a side',[18,0,-5,-10]],
+['thera','thera','Dr. Pam','Therapist','neon','You’ve cancelled six sessions. I’ve started billing you for my sighing.','Skip again',[5,0,-15,0],'Go',[-5,-10,20,0]],
+['brynn','rival','Brynn','Unhinged Rival','neon','Brynn dropped a 40-minute video titled “Is He Okay??” It’s trending in 12 countries.','Ignore',[-5,0,-5,8],'Response vid',[20,0,-10,-12]],
+['prank','toxic','Jax','Prank Buddy','warn','Let’s put a fake alligator in your neighbor’s pool. For the views. Only a little illegal.','Nope',[-8,0,5,5],'Do it',[22,-10,0,-15]],
+['edit','dave','Editor Dave','Video Editor','chat','A robot will edit your videos for $9 a month. Dave is crying in the corner. Dave has a family.','Keep Dave',[-5,-10,0,10],'Hire robot',[5,12,0,-12],0,'ai1:4'],
+['gran','gran','Grandma','Accidental Star','money','Grandma’s dance hit 20M views. She now wants a manager and a yacht.','Support Gran',[15,0,5,10],'Take a cut',[10,15,0,-20]],
+['car','brand','Brenda','Brand Manager','money','Giveaway a car? We don’t have a car. It’s a drawing of a car. Sign here.','No way',[-5,0,0,10],'Giveaway',[20,0,0,-22],0,'win:4'],
+['soupt','hater','Hank','Hot Take Guy','chat','Say “cereal is soup” on stream. Engagement guaranteed, friendships not.','Be normal',[-10,0,5,5],'Say it',[20,0,0,-12],0,'soup:3'],
+['exm','agent','Rob','Ex-Manager','warn','Your ex-manager is writing a tell-all called “Nothing But Likes.” Chapter 4 is you, crying at Costco.','Pay him',[0,-20,0,10],'Let it drop',[8,0,-8,-22]],
+['dad','dad','Dad','Your Dad','neon','I want to be your manager. I have a spreadsheet, a clipboard, and a lanyard.','Sure Dad',[0,-8,10,5],'Hire pro',[5,-10,-5,0]],
+['swear','brand','Brenda','Brand Manager','warn','Sponsor wants fewer swears. You swear every four seconds. It’s kind of your brand.','Tone it down',[-12,12,0,5],'Keep cursing',[10,-15,5,0]],
+['hate','hater','Anon','Hater','chat','1,000 hate comments arrived. One says “nice lighting.” Your day is ruined anyway.','Read them',[0,0,-18,0],'Block all',[-5,0,10,0]],
+['candle','kim','Kim','Merch Guy','neon','Launch a candle called “Smells Like Content.” It smells like nothing, expensively.','Pass',[0,0,5,5],'Launch',[8,15,0,-10]],
+['ping','mod','ChatCord','400 Pings','chat','3 AM. 400 notifications. Someone wrote “we need to talk” in all caps.','Airplane mode',[-10,0,15,0],'Check it',[8,0,-15,0]],
+['pod','lance','Lance','Podcast Bro','neon','Join my 8-hour podcast! We’ll discuss cold plunges and my three divorces.','Politely no',[-8,0,8,0],'Go on',[18,0,-12,-5]],
+['hack','hacker','H4X0R','Shady Hacker','warn','Your account is hacked and streaming a crypto ad. Ransom: 2 ETH and a “thank you.”','Pay up',[0,-25,0,8],'Go nuclear',[10,0,-10,-12]],
+['bali','brand','Brenda','Brand Manager','neon','Free Bali influencer retreat! You must post “blessed” 14 times and hug a stranger.','Stay home',[-8,0,12,0],'Go',[18,0,-5,-10]],
+['dog','agent','Biscuit’s Agent','Dog Manager','money','Your dog went viral by sneezing. His agent wants 15% and a private chef.','Walk away',[-5,0,5,5],'Deal',[15,-10,5,0]],
+['tax','acct','Gordon','Tax Wizard','money','You owe taxes. Also, what exactly is “Lambo (business expense)”?','Pay taxes',[0,-22,5,10],'Get creative',[5,18,0,-18],0,'irs:4'],
+['stage','lance','Streamz','Festival Booker','neon','Streamz offers you a main stage slot. Your set is you eating soup. Loudly.','Decline',[-10,0,8,0],'Soup it up',[20,5,0,-10]],
+['law','lawyer','Mr. Sterling','Sleazy Sponsorship Lawyer','warn','Sign here, here, and in a red ink I’d rather not explain. Page 47 says we own your “future likeness.” Probably fine!','Read it all',[0,-8,5,10],'Sign',[8,22,0,-12],0,'law1:4'],
+['celeb','celeb','Vanessa Glow','Clout-Chasing Celebrity','neon','Darling, I’ll “discover” you on my feed if you call me your mentor. We’ve never met. Smile!','Pass',[-8,0,0,5],'Be discovered',[22,0,0,-15]],
+['sfan','superfan','Kayleigh','Overly Attached Superfan','chat','I got your face tattooed. Also I’m outside. Also I’m inside. Hi!','Call security',[-5,0,-8,5],'Hug her',[10,0,-15,0]],
+['tech','tech','Dirk Moonbase','Tech Billionaire','money','I’m buying Streamz to make it “fun.” Endorse my plan and I’ll Venmo you a small moon.','Refuse',[0,0,5,10],'Endorse',[12,25,0,-25]],
+['news','anchor','Brad Stanton','Parody News Anchor','neon','Tonight on Eyewitness 7: “Is this teen’s phone eating the children?” You’re the teen. You’re 31.','Decline',[-8,0,5,5],'Interview',[18,0,-5,-10]],
+['mdoc','drdoc','Dr. Chen','Burnout Doctor','neon','I’m a doctor and even I’m exhausted. You’ve been live 19 hours. Your pulse is a DJ set.','Rest',[-12,0,18,5],'Stream on',[15,0,-18,-5]],
+['burger','chef','Chef Brock','Fast-Food Mogul','money','Launch CloutBurger! Every bun has your face on it. The patty is “mostly beef energy.”','Pass',[-5,0,5,0],'Launch',[15,15,0,-8],0,'cb1:3'],
+['box','boxer','Big Tony','Retired Boxing Legend','warn','Fight me, kid! Charity match. I’m 64, you’re “athletic.” Pay-per-view will be huge. My knee will be fine.','Pass',[-8,0,5,0],'Accept',[20,10,-5,0],0,'box1:3'],
+['house','rival','Jaxon','Content House Landlord','neon','Move into Clout Manor! 14 creators, 1 fridge, zero privacy. We film the rent.','No thanks',[-5,0,8,0],'Move in',[18,-5,-12,0],0,'ch1:3'],
+['water','agent','Preston','Branding Guru','money','Let’s sell AQUA-FAME: “hydration with a story.” Bottle it, double the price, call it “alkaline-ish.”','No',[0,0,5,8],'Bottle it',[10,18,0,-10],0,'tw1:3'],
+['face','you','You','Face Reveal Day','neon','Face reveal at 8 PM, with a fancy green-screen background. You’re wearing a green hoodie. It’s your favorite.','Change shirt',[-5,0,5,5],'Go live',[15,0,-5,0],0,'fr1:3'],
+['dance','gran','Choreo Cat','Dance Trend Queen','neon','New TokToks dance: 14 steps, one of them is “dislocate a hip.” 90M views already.','Skip',[-10,0,5,0],'Do it',[20,-8,-5,0]],
+['mystery','fan','Chat','Mystery Box','chat','Chat voted: open the mystery box LIVE. It’s breathing. The label says “do not.”','Don’t',[-8,0,8,0],'Open it',[22,0,-12,-5]],
+['tweet','hater','Anon','Archivist','chat','Someone dug up your 2014 tweet: “cats are overrated lol.” The internet has formed a hostile cat council.','Delete it',[-5,0,0,5],'Own it',[10,0,-5,-12]],
+['asmr','kim','Whisper Wendy','ASMR Creator','neon','ASMR collab? You chew gravel, I whisper tax law. It’s weirdly beautiful.','Too weird',[-5,0,0,5],'Tingle on',[15,0,8,-5]],
+['thumb','agent','Skyler','Thumbnail Artist','neon','My thumbnail has your face, a red arrow, and a shark. Title: “I FOUGHT A SHARK (GONE WRONG).”','Be honest',[-10,0,5,10],'Clickbait',[22,0,-5,-12]],
+['react','mod','Chat','Mods','chat','Chat demands you react to an 8-hour documentary about bridges. They’re “really invested.”','Nope',[-8,0,8,0],'React',[15,5,-15,0]],
+['intv','host','Gossip Gabe','Drama Channel Host','warn','Gabe offers an “exclusive” interview. His last guest cried, then moved to Idaho.','Decline',[-5,0,5,5],'Sit down',[20,0,-8,-15]],
+['charity','gran','Aunt May','Charity Organizer','money','Stream for charity! Goal: $10K. You’re $9.9K short, and the cheese guy is doing a bit.','Keep it small',[0,-5,5,5],'Go big',[15,-10,0,12]],
+['blue','robot','Streamz','Verification Bot','neon','Pay $8 a month for a blue checkmark, or be labeled “Probably Fake” by order of the algorithm.','Stay unchecked',[-8,0,5,0],'Pay $8',[10,-8,0,5]],
+['alt','hater','Anon','Burner Account','chat','Chat found your burner account defending you. Username: “NotTheCreator_Fan123.” Typos included.','Deny it',[-5,0,-5,-12],'Embrace it',[12,0,0,-5]],
+['dubai','agent','Preston','Tax Consultant','money','Move to Dubai! Zero taxes, endless sand, one overpriced smoothie called “The Hustle.”','Stay home',[-5,0,8,0],'Pack up',[10,15,0,-8]],
+['sleep','kim','Mattress Mike','Sleep Sponsor','neon','Nap live on a $4,000 mattress. Chat watches you breathe. The mattress watches you back.','Pass',[-5,0,-5,5],'Sleep',[10,12,8,0]],
+['wholes','gran','Sunny','Wholesome Creator','neon','Sunny runs a channel about hugging. She asked for a collab. She is genuinely, frighteningly nice.','Pass',[-5,0,5,0],'Collab',[8,0,10,15]],
+['karen','mom','Karen','Neighborhood Karen','chat','Karen filmed your stream from her yard and is monetizing it. “Nice try, Greg.”','Ignore',[-3,0,-5,0],'Collab',[18,5,-8,0]]
+];
+const X=[
+['sec','host','Decafzilla','Exposé Guy','warn','Decafzilla dropped “THE $DOGWIFHAT SCAM: 52-Minute Investigation.” Chapter 3 is your face. The SEC liked and subscribed.','Delete posts',[-15,0,-10,-5],'Counter-sue',[10,-25,0,-15]],
+['hosp','doc','Dr. Okafor','Viewer Hospitalized Live','warn','A viewer chugged nine ZAPJUICE on stream and now only types in Morse. Paramedics joined the chat.','End stream',[-10,0,8,10],'Keep going',[18,0,-15,-22]],
+['ai1','robot','EditBot','AI Editor','neon','Your AI editor added a post-credits scene thanking “my human assistant.” That’s you. It’s also asking about your passwords.','Pull the plug',[-8,0,5,5],'Let it cook',[12,10,-5,0],0,'ai2:3'],
+['ai2','robotR','EditBot','Sentient AI Editor','warn','It renamed the channel “DAVE WAS RIGHT,” moved your money, and now streams 24/7 as you. The numbers are great.','Shut it down',[-20,-15,0,5],'Join the AI',[25,0,-20,-20]],
+['uke','intern','Tyler','Crying PR Intern','chat','Your ukulele apology became a meme. Everyone is remixing the tear. Tyler cannot stop sobbing, which is on brand.','Take it down',[-10,0,5,5],'Embrace it',[20,5,-10,0]],
+['sue','toxic','Kyle’s Lawyer','Toxic Fallout','warn','Kyle is suing you for “emotional damage.” His lawyer is also Kyle. In a trench coat.','Settle',[0,-20,5,5],'Fight it',[15,-10,-12,0]],
+['roy','robot','Unknown','Deepfake Wants Royalties','warn','Your deepfake hired a lawyer. It wants 30% of your income and “creative control of the toaster cult.”','Pay it',[-5,-20,5,0],'Delete it',[10,0,-10,-10]],
+['win','fan','Winner','Furious Giveaway Winner','money','The giveaway winner arrived demanding their car. They brought a trailer. And a notary.','Run away',[-5,0,-10,-20],'Buy a car',[10,-25,0,10]],
+['irs','irs','Agent Brent','IRS Agent','warn','Agent Brent is at your door, live, with a clipboard and no sense of humor. Chat is paying to watch.','Cooperate',[10,-22,0,5],'Hide in closet',[20,0,-15,-18]],
+['soup','host','Soup Lobby','Soup Lobby Rep','chat','The Soup Lobby condemned your cereal take. The Cereal Lobby sent flowers. It’s getting weird.','Apologize',[-10,0,5,8],'Double down',[18,0,-8,-8]],
+['law1','lawyer','Mr. Sterling','Clause 47 Activated','warn','You must now say “Sterling & Sons: We Win!” in every video. Even apology videos. Even funerals.','Obey',[-10,12,0,0],'Fight clause',[10,-20,-5,0],0,'law2:3'],
+['law2','lawyer','Judge Hollis','Court Update','neon','The clause stands, and you now star in a movie called “Rise of the Clone.” You’re the clone.','Appeal',[-5,-20,0,8],'Accept fate',[10,15,-5,0]],
+['cb1','chef','Chef Brock','CloutBurger Grand Opening','money','The line wraps three blocks. The health inspector is in it. He ordered the Trust Special.','Shut it down',[-8,-10,0,5],'Expand!',[15,15,-8,0],0,'cb2:3'],
+['cb2','chef','Chef Brock','CloutBurger Crisis','warn','The Clout Combo caused “mild thunder in 200 stomachs.” Class action. The fries blame everyone.','Recall it',[-8,-20,0,10],'Rebrand',[5,-8,0,-8],'cb3:3','cb3:3'],
+['cb3','tech','Dirk Moonbase','CloutBurger Buyout','money','Dirk offers $2M for CloutBurger. His plan: drones that deliver burgers to your face, ordered or not.','Keep it',[5,-10,0,10],'Sell',[-5,25,0,-10]],
+['box1','boxer','Big Tony','Training Montage','warn','Tony says the fight is scripted: you lose in round 3. But pay-per-view wants “authenticity.” Also, he’s getting stronger.','Play along',[5,10,0,-10],'Train for real',[10,-10,-10,0],'box2:3','box2:3'],
+['box2','boxer','Big Tony','Fight Night','warn','Round 1. Tony forgot it’s fake. Chat is screaming. Your knees have left the stream. The ref is Tony’s cousin.','Take the dive',[-10,5,5,0],'Swing back',[25,0,-15,0]],
+['ch1','rival','Jaxon','Clout Manor, Day 3','neon','Someone microwaved a fork on camera. Housemates demand a “group apology.” Nobody knows who did it. It was you.','Confess',[-5,0,5,8],'Blame a housemate',[10,0,-8,-12],0,'ch2:3'],
+['ch2','rival','Jaxon','Contract Trap','warn','You try to leave. Exit fee: $500K and one “brand collab kiss.” Jaxon blocks the door with a hype man.','Pay the fee',[-5,-25,5,0],'Window escape',[12,0,-10,-10],0,'ch3:3'],
+['ch3','rival','Jaxon','The Great Escape','chat','You’re on the roof. Chat is rooting for you. The housemates formed a human pyramid to stop you. Pure cinema.','Surrender',[-10,0,10,5],'Jump!',[20,-10,-10,0]],
+['tw1','doc','Lila','Lab Results','warn','An independent lab says AQUA-FAME is “100% tap water from a Phoenix garden hose.” The hose has a name. It’s Gerald.','Admit it',[-10,0,5,10],'Rebrand as Gerald Water',[15,5,0,-8],0,'tw2:3'],
+['tw2','anchor','Brad Stanton','Congress Hearing','neon','You’re called to testify about “Water Fraud.” A senator asks: “Is it… wet?” Cameras everywhere.','Be honest',[5,-15,0,15],'Dodge',[15,0,-10,-15]],
+['fr1','you','You','Green Screen Fail','chat','You go live. Your hoodie matched the screen. Chat sees a floating head and no body. The clip hits 40M. They call you “Headgate.”','Delete clip',[-10,0,0,5],'Lean in',[22,5,-8,0],0,'fr2:3'],
+['fr2','host','Gossip Gabe','Headgate Merch','money','Floating-head plushies are selling out. Your face is on a pillow. Someone is crying into it daily.','Refuse',[-5,0,5,5],'License it',[5,18,-5,0]]
+];
+const M={};C.concat(X).forEach((a,i)=>M[a[0]]={id:a[0],ch:a[1],nm:a[2],rl:a[3],sc:a[4],tx:a[5],L:a[6],lf:a[7],R:a[8],rf:a[9],lc:a[10],rc:a[11],fo:i>=C.length});
+const E=[[['Irrelevant','Forgotten by the algorithm. You now work at a mall kiosk.'],['Broke & Evicted','Stream setup repo’d. Back to your parents’ basement.'],['Live Meltdown','Shaved your head on stream and screamed at a toaster for 6 hours.'],['CANCELED','A 40-minute exposé video ended your career overnight.']],[['God Complex','Your ego grew too big for Earth. You launched into orbit and lost Wi-Fi.'],['Tax Evasion Arc','The IRS raided your luxury mansion live on stream.'],['Touch Grass','Realized life is beautiful, deleted all accounts, and became a goat farmer.'],['Too Wholesome','So boringly perfect that everyone unfollowed out of sheer boredom.']]];
+const TN=['Bedroom Streamer','Trending Micro-Influencer','Mainstream Drama Magnet','Algorithm Overlord'],TLO=[1,8,16,26],TH=[7,15,25,0];
+const tierOf=d=>d>=26?3:d>=16?2:d>=8?1:0;
+const G=['W','LETS GOOO','GOATED 🐐','POG','based','CLIP IT','massive W','he cooked','NO WAY it worked','ICONIC'],B=['L','SCAMMER!!','AINT NO WAY 💀','CANCELED','BRO IS COOKED','ratio','unfollowed','so cringe','who approved this','delete the channel'],Q=['first','is this real?','chat is this real','lol','mods asleep?','dave was right','hi mom','clip it','???','sus'];
+const UN=['xX_Kyle_Xx','toastgod','n0tabot','sleepyfan','LurkerLord','mimi_uwu','CEO_of_L','sir_clips','bigchungus','PixelPam'],UC=['#FF2A5F','#00F0FF','#FFD700','#A78BFA','#5dffb0','#ff9f43'];
+// ---------- AUDIO ----------
+let ac,nbuf,muted=false;
+function A(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(!nbuf){nbuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rd()*2-1}return ac}
+function T(f,g,d,v,w=0,ty='sine'){if(muted)return;try{const a=A(),o=a.createOscillator(),n=a.createGain(),t=a.currentTime+w;o.type=ty;o.connect(n);n.connect(a.destination);o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(g,t+d);n.gain.setValueAtTime(v,t);n.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function Nz(d,f,g,v){if(muted)return;try{const a=A(),s=a.createBufferSource(),b=a.createBiquadFilter(),n=a.createGain(),t=a.currentTime;s.buffer=nbuf;b.type='bandpass';b.Q.value=1.2;b.frequency.setValueAtTime(f,t);b.frequency.exponentialRampToValueAtTime(g,t+d);n.gain.setValueAtTime(v,t);n.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(b);b.connect(n);n.connect(a.destination);s.start(t);s.stop(t+d)}catch(e){}}
+const sfx={slide:()=>Nz(.16,2200,500,.3),cash:()=>{T(1318,1318,.3,.12);T(1760,1760,.5,.12,.09)},pop:()=>T(520,900,.08,.1),tier:()=>{[523,659,784,1047].forEach((f,i)=>T(f,f,.25,.12,i*.09,'triangle'))},over:()=>{T(120,24,1.4,.5);Nz(.7,400,50,.4)}};
+$('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔇':'🔊'};
+// ---------- STATE ----------
+let st,day=1,deck=[],pend=[],cur=null,lock=true,playing=false,sx=0,dx=0,drag=false,vw=0,peak=0,endName='',lastDay=0,tier=0,run=0;
+let best=+ls.g('fos_best')||0,unl=[];try{unl=JSON.parse(ls.g('fos_end')||'[]')}catch(e){}
+const card=$('#card'),app=$('#app'),fmt=n=>n>=1000?(n/1000).toFixed(1)+'K':''+n;
+$('#hud').innerHTML=S.map((s,i)=>`<div class="st"><i class="d" id="d${i}"></i><div class="ic" id="ic${i}" style="color:${s.c}"><b id="f${i}" style="background:${s.c}"></b>${ic(i)}</div><em>${s.k}</em></div>`).join('');
+$('#rules').innerHTML=[[4,'Swipe Left / Right'],[5,'Keep 4 Stats Balanced'],[6,'Don’t Hit 0% or 100%']].map(r=>`<div class="rl">${ic(r[0],28)}${r[1]}</div>`).join('');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function hud(){st.forEach((v,i)=>{const p=Math.max(0,Math.min(100,v));$('#f'+i).style.height=p+'%';$('#ic'+i).classList.toggle('dg',p<=20||p>=80)});
+ const t=tierOf(day),pr=t<3?(day-TLO[t]+1)/(TH[t]-TLO[t]+1):1;$('#tier').textContent='DAY '+day+' · '+TN[t];$('#tier').style.setProperty('--p',Math.round(pr*100)+'%');$('#best').textContent='BEST '+best+' DAYS'}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}
+const tgt=()=>Math.round((1000+st[0]*228)*(.93+rd()*.14));
+function chat(m,snd){const d=document.createElement('div');d.className='msg';d.innerHTML=`<b style="color:${rn(UC)}">${rn(UN)}</b>`;d.append(m);const c=$('#chat');c.append(d);while(c.children.length>9)c.firstChild.remove();if(snd)sfx.pop()}
+function react(n){const p=n>6?G:n<-6?B:Q,k=3+(rd()*3|0),rid=run;for(let i=0;i<k;i++)setTimeout(()=>{if(rid===run)chat(rn(p),i===0)},300+i*280)}
+function burst(good){for(let i=0;i<8;i++){const e=document.createElement('i');e.className='pt';e.textContent=rn(good?['❤️','🔥','⭐']:['💀','🤡','👎']);e.style.left=(55+rd()*38)+'%';e.style.setProperty('--dx',(rd()*80-40)+'px');e.style.animationDelay=rd()*.4+'s';app.append(e);setTimeout(()=>e.remove(),2300)}}
+function pop(i,v){const a=Math.abs(v),s=v>0?'+':'-',e=document.createElement('div');e.className='pop '+(v>0?'up':'dn');e.textContent=[`${s}${a}K Fame`,`${s}$${a}K Cash`,`${s}${a} Sanity`,`${s}${a} Trust`][i];const r=$('#ic'+i).getBoundingClientRect(),ar=app.getBoundingClientRect();e.style.left=(r.left-ar.left+r.width/2)+'px';e.style.top=(r.top-ar.top+r.height/2)+'px';app.append(e);setTimeout(()=>e.remove(),1300)}
+function danger(){app.classList.remove('sk');$('#vg').classList.remove('on');void app.offsetWidth;app.classList.add('sk');$('#vg').classList.add('on')}
+const pills=on=>{$('#pl').disabled=$('#pr').disabled=!on};
+// ---------- GAME ----------
+function nextId(){pend.forEach(p=>p.t--);const i=pend.findIndex(p=>p.t<=0);if(i>=0)return pend.splice(i,1)[0].id;
+ if(!deck.length){deck=shuffle(C.map(c=>c[0]));if(deck[deck.length-1]===cur)deck.unshift(deck.pop())}return deck.pop()}
+function draw(){cur=nextId();const c=M[cur],h=({money:140,warn:350,chat:225})[c.sc]??([...c.id].reduce((a,x)=>a+x.charCodeAt(0)*7,0)%360);
+ card.innerHTML=`<div class="art">${BG(c.sc,h)}<div class="av">${AV(c.ch)}</div></div><div class="nm">${c.fo?'<span class="fo">CONSEQUENCE</span>':''}${c.nm}<small>${c.rl}</small></div><p>${c.tx}</p><div class="stp r" id="sl">${c.L}</div><div class="stp l" id="sr">${c.R}</div>`;
+ $('#pl').innerHTML=`<i>←</i><span>${c.L}</span>`;$('#pr').innerHTML=`<span>${c.R}</span><i>→</i>`;$('#pl').classList.remove('hl');$('#pr').classList.remove('hl');
+ card.className='deal';card.style.transform='';card.style.opacity=1;const rid=run;setTimeout(()=>{if(rid!==run)return;card.classList.remove('deal');lock=false;pills(true)},450)}
+function pv(x){const c=M[cur],fx=x<0?c.lf:c.rf;fx.forEach((v,i)=>{$('#d'+i).className='d'+(Math.abs(x)>30&&v?(Math.abs(v)>=15?' big':' sm'):'')});$('#sl').style.opacity=x<0?Math.min(1,-x/90):0;$('#sr').style.opacity=x>0?Math.min(1,x/90):0;$('#pl').classList.toggle('hl',x<-30);$('#pr').classList.toggle('hl',x>30)}
+function mv(x){dx=x;card.style.transform=`translateX(${x}px) rotate(${x/14}deg) rotateY(${x/22}deg)`;pv(x)}
+card.addEventListener('pointerdown',e=>{if(lock||!playing)return;drag=true;sx=e.clientX;try{card.setPointerCapture(e.pointerId)}catch(_){}card.className='';card.style.cursor='grabbing'});
+card.addEventListener('pointermove',e=>{if(drag)mv(e.clientX-sx)});
+const up=()=>{if(!drag)return;drag=false;card.style.cursor='';if(Math.abs(dx)>100)pick(dx<0?-1:1);else{card.className='snap';card.style.transform='';pv(0);dx=0}};
+card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
+function pick(dir){if(lock||!playing)return;lock=true;pills(false);const rid=run;if(!dx)mv(dir*60);
+ const c=M[cur],fx=dir<0?c.lf:c.rf,nx=dir<0?c.lc:c.rc;
+ fx.forEach((v,i)=>{if(v){st[i]+=v;setTimeout(pop,100+i*110,i,v)}});
+ if(nx){const[a,b]=nx.split(':');pend.push({id:a,t:+b})}
+ sfx.slide();if(fx[1]>0)setTimeout(sfx.cash,160);
+ const net=fx.reduce((a,b)=>a+b,0);if(fx.some(v=>Math.abs(v)>=15))burst(net>0);react(net);
+ card.className='fly';card.style.transform=`translateX(${dir*520}px) rotate(${dir*28}deg)`;card.style.opacity=0;pv(dir*200);
+ setTimeout(()=>S.forEach((_,i)=>$('#d'+i).className='d'),60);dx=0;drag=false;hud();
+ const bad=st.findIndex(v=>v<=0||v>=100);
+ if(bad<0&&fx.some((v,i)=>v&&(st[i]<=20||st[i]>=80)))setTimeout(danger,150);
+ setTimeout(()=>{if(rid!==run)return;if(bad>=0)over(bad);else{day++;const t=tierOf(day);if(t>tier){tier=t;toast('TIER UP! '+TN[t]);sfx.tier()}hud();draw()}},400)}
+function over(i){playing=false;lock=true;pills(false);const hi=st[i]>=100,e=E[hi?1:0][i],key=(hi?1:0)+'-'+i,d=day-1,nb=d>best,rid=run;sfx.over();danger();
+ if(!unl.includes(key)){unl.push(key);ls.s('fos_end',JSON.stringify(unl))}if(nb){best=d;ls.s('fos_best',best)}endName=e[0];lastDay=d;
+ $('#news').innerHTML=`<div class="nb"><span>BREAKING</span><div class="tk"><i>DRAMA ALERT • CREATOR DOWN • ${e[0].toUpperCase()} • LIVE FROM THE WRECKAGE •</i></div></div><div class="th">${BG('warn',hi?45:340)}<div class="av">${AV(hi?'you':'youc')}</div><div class="hl2"><small>${ic(i,16)} ${S[i].k} ${hi?'100%':'0%'}</small><h2>${e[0]}</h2></div></div><p>${e[1]}</p><div class="sts"><div><b>${d}</b>Days survived</div><div><b>${fmt(peak)}</b>Peak viewers</div><div><b>${unl.length}/8</b>Endings found</div></div><div class="tt">Tier reached: ${TN[tier]}</div>${nb&&d>0?'<div class="nbp">NEW PERSONAL BEST</div>':''}`;
+ $('#cp').textContent='Copy Challenge';setTimeout(()=>{if(rid===run)$('#over').hidden=false},650)}
+function start(){if(playing)return;run++;st=[50,50,50,50];day=1;tier=0;deck=[];pend=[];cur=null;peak=0;dx=0;drag=false;vw=tgt();$('#title').hidden=true;$('#over').hidden=true;$('#chat').innerHTML='';hud();lock=true;pills(false);playing=true;draw();const rid=run;setTimeout(()=>{if(rid===run)chat('first',1)},500)}
+$('#go').onclick=start;$('#again').onclick=start;
+$('#pl').onclick=()=>pick(-1);$('#pr').onclick=()=>pick(1);
+$('#cp').onclick=()=>{const t=`I survived ${lastDay} days on FameOrShame.xyz as a ${TN[tier]} before getting ${endName.toUpperCase()}! Peak ${fmt(peak)} viewers. Can you beat me?`;const ok=()=>{$('#cp').textContent='Copied!'};
+ const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy');ok()}catch(e){$('#cp').textContent='Copy failed'}a.remove()};
+ try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}};
+document.addEventListener('keydown',e=>{if(e.repeat)return;if(e.key==='ArrowLeft'){e.preventDefault();pick(-1)}else if(e.key==='ArrowRight'){e.preventDefault();pick(1)}else if(e.key==='Enter'&&!playing&&(!$('#title').hidden||!$('#over').hidden))start()});
+setInterval(()=>{if(!playing)return;vw+=(tgt()-vw)*.4;vw=Math.round(vw);peak=Math.max(peak,vw);$('#vw').textContent='👁️ '+fmt(vw)},900);
+setInterval(()=>{if(playing)chat(rn(st[0]>60?G.concat(Q):st[3]<30?B.concat(Q):Q))},2300);
+// ---------- TITLE ----------
+const tc=['chad','brand','celeb','mom','intern','hacker','irs','rival','robot','tech'];
+$('#fcs').innerHTML=tc.slice(0,8).map((k,i)=>`<div class="fc" style="left:${(i*13)%78}%;--r:${rd()*24-12}deg;animation-delay:-${i*1.8}s;animation-duration:${11+i%4*3}s">${BG(['neon','chat','money','warn'][i%4],i*47)}<div class="av" style="position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center">${AV(k)}</div></div>`).join('');
+let tv=48210;const tk=()=>{tv+=(rd()*600-250)|0;$('#tk').textContent='● '+tv.toLocaleString('en-US')+' creators live right now'};tk();setInterval(tk,1200);
+$('#ti').textContent='Best: '+best+' days  |  Endings Discovered ('+unl.length+'/8)';
+st=[50,50,50,50];day=1;hud();pills(false);card.innerHTML='';
+</script>
+</body>
+</html>
